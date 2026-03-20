@@ -1,0 +1,372 @@
+/* ============================================
+   Global Styles & Reset
+   ============================================ */console.log();console.log();
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --accent-color: #f59e0b;
+    --light-bg: #f9fafb;
+    --dark-text: #111827;
+    --border-color: #e5e7eb;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-text);
+    background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 25%, #f0f9ff 50%, #ffffff 75%, #fef3f0 100%);
+    background-attachment: fixed;
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ============================================
+   Header & Navigation
+   ============================================ */
+h1 {
+    padding: 1.5rem 2rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    letter-spacing: -0.5px;
+}
+
+.good {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 2rem;
+    background-color: var(--light-bg);
+    border-bottom: 2px solid var(--border-color);
+    justify-content: flex-start;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.good li {
+    margin: 0;
+}
+
+.good a {
+    color: var(--dark-text);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.good a:hover {
+    color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.1);
+}
+
+.good a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.good a:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin: 2.5rem 2rem 1rem;
+    line-height: 1.2;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+h2::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 2rem;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+h2:first-of-type {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(245, 158, 11, 0.08) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 2rem;
+}
+
+h2:first-of-type + p {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin: 0 2rem 2rem;
+    max-width: 600px;
+}
+
+/* ============================================
+   Buttons & Links
+   ============================================ */
+div > a, a[href="#"] {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 0 2rem 2rem;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    cursor: pointer;
+}
+
+div > a:hover, a[href="#"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+div > a:active, a[href="#"]:active {
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   Images
+   ============================================ */
+img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    display: block;
+}
+
+img:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+a img {
+    padding: 0;
+}
+
+/* ============================================
+   Features Section
+   ============================================ */
+h2:nth-of-type(2) {
+    margin-top: 3rem;
+}
+
+h2:nth-of-type(2) + ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, rgba(59, 130, 246, 0.06) 50%, rgba(99, 102, 241, 0.06) 100%);
+    margin: 2rem 0;
+    border-radius: 16px;
+}
+
+h2:nth-of-type(2) + ul li {
+    background: linear-gradient(135deg, white 0%, rgba(37, 99, 235, 0.03) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--primary-color);
+    border-top: 2px solid var(--accent-color);
+    position: relative;
+    overflow: hidden;
+}
+
+h2:nth-of-type(2) + ul li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+h2:nth-of-type(2) + ul li:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+h2:nth-of-type(2) + ul li h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+h2:nth-of-type(2) + ul li p {
+    color: #6b7280;
+    line-height: 1.8;
+}
+
+/* ============================================
+   Steps Section
+   ============================================ */
+h2:nth-of-type(3) {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(37, 99, 235, 0.08) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 3rem 2rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin: 1.5rem 2rem 0.5rem;
+    font-weight: 600;
+    padding: 1rem;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.08) 0%, transparent 100%);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 4px;
+}
+
+h3 + p {
+    margin: 0.5rem 2rem 1.5rem;
+    color: #6b7280;
+    line-height: 1.8;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer, p:last-child {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+p:last-child {
+    background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+    margin-top: 0;
+    border-top: 3px solid var(--primary-color);
+}
+
+footer a, p:last-child ~ a {
+    color: var(--accent-color);
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+
+footer a:hover, p:last-child ~ a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .good {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin: 1.5rem 1rem 1rem;
+    }
+
+    h2 + p {
+        margin: 0 1rem 1.5rem;
+    }
+
+    h2:nth-of-type(2) + ul {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+
+    div > a, a[href="#"] {
+        margin: 0 1rem 1.5rem;
+        padding: 0.75rem 1.5rem;
+    }
+
+    img {
+        padding: 1rem;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+        padding: 1rem;
+    }
+
+    .good {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        margin: 1rem 0.75rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    div > a, a[href="#"] {
+        display: block;
+        text-align: center;
+        margin: 1rem;
+    }
+}
